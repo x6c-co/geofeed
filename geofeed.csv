@@ -1,0 +1,15 @@
+# x6c LLC (AS46733) geofeed — RFC 8805 format — https://github.com/x6c-co/geofeed
+#
+# 153.76.7.0/24 and 2602:f9f4:10::/48 are the fleet's shared anycast prefix,
+# announced identically and simultaneously from 6 POPs (Chicago, London x2,
+# Singapore, New York/NJ, Indianapolis) — they have no single true location,
+# so they are declared here with an explicit no-geolocation claim (RFC 8805's
+# blank-fields mechanism) rather than left unpublished.
+#
+# 2602:f9f4:20::/48 and 2602:f9f4:24::/48 are each originated from exactly
+# one POP and carry a real location.
+#
+153.76.7.0/24,,,,
+2602:f9f4:10::/48,,,,
+2602:f9f4:20::/48,US,US-IN,Indianapolis,
+2602:f9f4:24::/48,GB,GB-ENG,London,
