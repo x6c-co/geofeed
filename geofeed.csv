@@ -6,10 +6,11 @@
 # so they are declared here with an explicit no-geolocation claim (RFC 8805's
 # blank-fields mechanism) rather than left unpublished.
 #
-# 2602:f9f4:20::/48 and 2602:f9f4:24::/48 are each originated from exactly
-# one POP and carry a real location.
+# 2602:f9f4:20::/48, 2602:f9f4:24::/48, and 23.165.136.0/24 are each
+# single-homed to one physical site and carry a real location.
 #
 153.76.7.0/24,,,,
 2602:f9f4:10::/48,,,,
 2602:f9f4:20::/48,US,US-IN,Indianapolis,
 2602:f9f4:24::/48,GB,GB-ENG,London,
+23.165.136.0/24,US,US-MO,North Kansas City,
