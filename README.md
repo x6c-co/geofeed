@@ -23,12 +23,19 @@ opposed to silence (which just leaves each consumer's own guess in place).
 ## Activation
 
 Publishing this file isn't enough on its own. Each prefix's RIR object needs
-a pointer to this file's raw URL so RIR-crawling consumers discover it:
-- **RIPE** (`2602:f9f4:10::/48`, `2602:f9f4:20::/48`, `2602:f9f4:24::/48`):
-  a `geofeed:` attribute on the inetnum/inet6num object (or
-  `remarks: Geofeed <url>` on older objects).
-- **ARIN** (`23.165.136.0/24`): ARIN has no dedicated attribute — add
-  `remarks: Geofeed <url>` via ARIN's Public Comments / NET object update.
+a pointer to this file's raw URL so RIR-crawling consumers discover it.
+Verified via whois (2026-08-01) — this is the reverse of what you'd guess
+from IP family:
+- **ARIN**, org x6c (XL-116), mnt-by `MNT-XL-116` — `2602:f9f4:10::/48`,
+  `2602:f9f4:20::/48`, `2602:f9f4:24::/48`, **and** `23.165.136.0/24`. ARIN
+  has no dedicated geofeed attribute — add `remarks: Geofeed <url>` via
+  ARIN's Public Comments / NET object update, under x6c's own ARIN Online
+  account.
+- **RIPE** — only `153.76.7.0/24`, and not directly on an x6c-controlled
+  object: it's sub-allocated under `ORG-GI100-RIPE` (GoCodeIT). Confirm
+  whether x6c holds its own mntner on this specific inetnum before assuming
+  it can be edited directly — it may require asking GoCodeIT to add the
+  `geofeed:` attribute (or `remarks: Geofeed <url>`) on x6c's behalf.
 
 Either way, that step needs the account/mntner credentials that own each
 object — not done from here.
